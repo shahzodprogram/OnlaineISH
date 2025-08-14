@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pul ishlash — Demo</title>
+  <link rel="shortcut icon" href="img/Screenshot_5.png" type="image/x-icon">
+  <!-- Bitta fayl bo'lib ishlashi uchun uslublarni shu yerga yozdim. Xohlasangiz css/stayl.css ga ajratib qo'ying. -->
+  <style>
+    :root{
+      --bg:#0f172a; /* slate-900 */
+      --card:#111827; /* gray-900 */
+      --muted:#94a3b8; /* slate-400 */
+      --text:#e5e7eb;  /* gray-200 */
+      --brand:#22c55e; /* green-500 */
+      --brand-2:#06b6d4; /* cyan-500 */
+      --warn:#f59e0b; /* amber-500 */
+      --danger:#ef4444; /* red-500 */
+      --ring:rgba(34,197,94,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,rgba(34,197,94,.15),transparent 60%),radial-gradient(900px 400px at 20% -20%,rgba(6,182,212,.15),transparent 60%),var(--bg);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1100px,92%);margin:auto}
+
+    /* Header */
+    header{position:sticky;top:0;backdrop-filter:saturate(140%) blur(8px);background:rgba(15,23,42,.6);border-bottom:1px solid rgba(148,163,184,.15);z-index:20}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:10px;align-items:center}
+    .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;font-weight:800}
+    .brand h1{font-size:1.05rem;margin:0;letter-spacing:.3px}
+    .nav a.btn{padding:9px 14px;border:1px solid rgba(148,163,184,.25);border-radius:12px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:36px 0 18px}
+    .hero h2{font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.2;margin:0 0 10px}
+    .kpi{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}
+    .pill{padding:8px 12px;border:1px solid rgba(148,163,184,.25);border-radius:999px;font-size:.9rem;color:#cbd5e1}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.00));border:1px solid rgba(148,163,184,.15);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:16px}
+
+    /* Dashboard */
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .balance{display:flex;align-items:center;justify-content:space-between}
+    .balance .sum{font-size:1.8rem;font-weight:800}
+    .muted{color:var(--muted)}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid rgba(148,163,184,.25);cursor:pointer;user-select:none}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#002b1f;border:0;font-weight:700}
+    .btn.warn{background:var(--warn);color:#2b1800;border:0;font-weight:700}
+    .btn.ghost{background:transparent}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+
+    /* Tasks */
+    .tasks{display:grid;gap:10px}
+    .task{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px;border:1px dashed rgba(148,163,184,.35);border-radius:14px}
+    .task.done{opacity:.55}
+
+    /* Referral & Withdraw */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+    /* Footer */
+    footer{padding:28px 0 40px;color:#a5b4fc}
+    .legal{font-size:.9rem;color:#94a3b8}
+
+    /* Mobile */
+    @media (max-width:900px){.hero{grid-template-columns:1fr}.grid,.two-col{grid-template-columns:1fr}}
+
+    /* Tiny toast */
+    .toast{position:fixed;right:16px;bottom:16px;background:#0b1220;border:1px solid rgba(148,163,184,.25);padding:12px 14px;border-radius:12px;opacity:0;transform:translateY(8px);transition:.25s;z-index:40}
+    .toast.show{opacity:1;transform:translateY(0)}
+    input,select{background:#0b1220;color:var(--text);border:1px solid rgba(148,163,184,.25);border-radius:12px;padding:10px 12px;width:100%}
+    label{font-size:.9rem;color:#cbd5e1}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">₮</div>
+        <h1>Pul Ishlash — Demo platforma</h1>
+      </div>
+      <a href="#hisob" class="btn">Kabinet</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <h2>Vazifalarni bajaring, balni to‘plang va pul yechib oling (demo).</h2>
+        <p class="muted">Bu sinov sahifasi. Real to‘lovlar yo‘q — siz uni o‘z loyihangizga moslab haqiqiy tizim bilan ulashingiz kerak.</p>
+        <div class="kpi">
+          <span class="pill">✅ Kunlik bonus: 50 bal</span>
+          <span class="pill">👥 Referal: 10% bonus</span>
+          <span class="pill">💸 Min. yechish: 10 000 so‘m (demo)</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="balance">
+          <div>
+            <div class="muted">Joriy balans</div>
+            <div class="sum" id="sum">0 so‘m</div>
+          </div>
+          <div class="row">
+            <button class="btn primary" id="dailyBtn">Kunlik bonus</button>
+            <button class="btn ghost" id="resetBtn">Reset</button>
+          </div>
+        </div>
+        <hr style="border-color:rgba(148,163,184,.15)">
+        <div class="grid">
+          <div>
+            <div class="muted" style="margin-bottom:8px">Tez tugmalar</div>
+            <div class="row">
+              <button class="btn" id="copyRef">Referal havola</button>
+              <button class="btn" id="howBtn">Qanday ishlaydi?</button>
+            </div>
+          </div>
+          <div>
+            <div class="muted" style="margin-bottom:8px">Yechib olish</div>
+            <div class="row">
+              <button class="btn warn" id="withdrawBtn">Pul yechish so‘rovi</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section class="card" id="tasks">
+      <h3 style="margin:6px 0 10px">Vazifalar (demo)</h3>
+      <div class="tasks" id="taskList"></div>
+    </section>
+
+    <!-- REFERRAL + WITHDRAW FORMS -->
+    <section class="two-col">
+      <div class="card">
+        <h3 style="margin:6px 0 10px">Referal tizimi</h3>
+        <p class="muted">Do‘stingiz sizning havolangiz orqali ro‘yxatdan o‘tsa, uning birinchi 7 kunidagi daromadidan <b>10%</b> bonus olasiz (demo hisob-kitob).</p>
+        <div class="row">
+          <input id="refLink" readonly>
+          <button class="btn" id="copyRef2">Nusxalash</button>
+        </div>
+      </div>
+      <div class="card" id="hisob">
+        <h3 style="margin:6px 0 10px">Pul yechish (so‘rov)</h3>
+        <p class="muted">Minimal miqdor: 10 000 so‘m. Demo rejimda faqat so‘rov saqlanadi.</p>
+        <div class="row" style="gap:12px; align-items:end">
+          <div style="flex:1">
+            <label for="amount">Miqdor (so‘m)</label>
+            <input id="amount" type="number" placeholder="10000" min="1000">
+          </div>
+          <div style="flex:1">
+            <label for="method">Usul</label>
+            <select id="method">
+              <option value="karta">Bank karta</option>
+              <option value="payme">Payme</option>
+              <option value="click">Click</option>
+            </select>
+          </div>
+          <div style="flex:1">
+            <label for="wallet">Hisob raqam / ID</label>
+            <input id="wallet" placeholder="8600 **** yoki @username">
+          </div>
+          <button class="btn warn" id="sendWithdraw">Yuborish</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:16px">
+      <h3 style="margin:6px 0 10px">Qisqa qo‘llanma</h3>
+      <ol>
+        <li>Kunlik bonusni oling.</li>
+        <li>Quyidagi vazifalarni bajaring, har biri uchun ball beriladi.</li>
+        <li>Balans 10 000 so‘mdan oshganda pul yechish so‘rovini yuboring.</li>
+        <li>Referal havolangizni ulashing va qo‘shimcha 10% oling.</li>
+      </ol>
+      <p class="legal">⚠️ Diqqat: Bu sahifa <b>demo</b>. Real to‘lovlar yo‘q. Haqiqiy proyektda server, autentifikatsiya, firibgarlikdan himoya va to‘lov provayderi API’lari kerak bo‘ladi.</p>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>© <span id="y"></span> Pul Ishlash Demo</div>
+      <div class="muted">Savollar uchun: <a href="#" onclick="alert('Kontaktni o\'zingiz qo\'shing')">Kontakt</a></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Nusxalandi!</div>
+
+  <script>
+    // === Demo Ma'lumotlar ===
+    const STATE_KEY = 'pul_demo_state_v1';
+    const tasksData = [
+      {id:'yt-sub', title:'YouTube kanaliga obuna bo‘ling', reward:1500, url:'#'},
+      {id:'tg-join', title:'Telegram kanalga qo‘shiling', reward:1200, url:'#'},
+      {id:'app-rate', title:'Ilovani 5⭐ bilan baholang', reward:2000, url:'#'},
+      {id:'share', title:'Do‘stlaringizga bo‘lishing (3 kishi)', reward:2500, url:'#'},
+      {id:'survey', title:'Qisqa so‘rovnomani to‘ldiring', reward:1800, url:'#'},
+    ];
+
+    const $ = (q)=>document.querySelector(q);
+    const toast = (msg)=>{const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)}
+
+    // State helpers
+    function load(){
+      const s = localStorage.getItem(STATE_KEY);
+      if(!s) return {sum:0,lastBonus:0,done:{},ref:''};
+      try{return JSON.parse(s)}catch{ return {sum:0,lastBonus:0,done:{},ref:''} }
+    }
+    function save(s){ localStorage.setItem(STATE_KEY, JSON.stringify(s)); }
+
+    // UI update
+    function formatSum(v){
+      return new Intl.NumberFormat('uz-UZ').format(v) + ' so\'m';
+    }
+    function render(){
+      const s = load();
+      $('#sum').textContent = formatSum(s.sum);
+      // Referral link
+      const base = location.origin + location.pathname.replace(/[^\/]*$/, '');
+      const myCode = s.ref || Math.random().toString(36).slice(2,8);
+      if(!s.ref){ s.ref = myCode; save(s); }
+      $('#refLink').value = base + '?ref=' + myCode;
+
+      // Tasks
+      const list = $('#taskList');
+      list.innerHTML = '';
+      tasksData.forEach(t=>{
+        const done = !!s.done[t.id];
+        const el = document.createElement('div');
+        el.className = 'task' + (done?' done':'');
+        el.innerHTML = `
+          <div>
+            <div style="font-weight:700">${t.title}</div>
+            <div class="muted">Mukofot: ${formatSum(t.reward)}</div>
+          </div>
+          <div class="row">
+            <a class="btn" href="${t.url}" target="_blank">Ochish</a>
+            <button class="btn primary" ${done?'disabled':''} data-id="${t.id}">${done?'Bajarilgan':'Tasdiqlash'}</button>
+          </div>
+        `;
+        el.querySelector('button')?.addEventListener('click',()=>completeTask(t.id));
+        list.appendChild(el);
+      })
+    }
+
+    function addSum(v){ const s=load(); s.sum = Math.max(0, s.sum + v); save(s); render(); }
+
+    // Daily bonus (1 marta/24 soat)
+    function claimDaily(){
+      const s = load();
+      const now = Date.now();
+      if(now - s.lastBonus < 24*60*60*1000){
+        const left = 24*60*60*1000 - (now - s.lastBonus);
+        const h = Math.floor(left/3600000), m=Math.floor((left%3600000)/60000);
+        return toast(`Kunlik bonus ${h} soat ${m} daqiqa dan keyin.`);
+      }
+      s.lastBonus = now; s.sum += 50000; // demo uchun 50 000 so'm
+      save(s); render(); toast('50 000 so\'m bonus qo\'shildi!');
+    }
+
+    function completeTask(id){
+      const t = tasksData.find(x=>x.id===id); if(!t) return;
+      const s = load();
+      if(s.done[id]) return toast('Allaqachon tasdiqlangan');
+      s.done[id] = true; s.sum += t.reward; save(s); render(); toast('Mukofot qo\'shildi');
+    }
+
+    function doWithdraw(){
+      const amount = parseInt($('#amount').value||'0',10);
+      const method = $('#method').value;
+      const wallet = $('#wallet').value.trim();
+      const s = load();
+      if(amount < 10000) return toast('Minimal miqdor 10 000 so\'m');
+      if(amount > s.sum) return toast('Balans yetarli emas');
+      if(!wallet) return toast('Hisob raqamni kiriting');
+      // Demo: faqat balansdan ayiramiz va "so'rov jo'natildi" ko'rsatamiz
+      s.sum -= amount; save(s); render(); toast('So\'rov yuborildi (demo)');
+    }
+
+    // Copy referral
+    function copyRef(){
+      const v = $('#refLink').value; navigator.clipboard.writeText(v); toast('Referal havola nusxalandi');
+    }
+
+    // Events
+    $('#dailyBtn').addEventListener('click', claimDaily);
+    $('#resetBtn').addEventListener('click', ()=>{ localStorage.removeItem(STATE_KEY); render(); toast('Reset qilindi'); });
+    $('#withdrawBtn').addEventListener('click', ()=>document.getElementById('hisob').scrollIntoView({behavior:'smooth'}));
+    $('#sendWithdraw').addEventListener('click', doWithdraw);
+    $('#copyRef').addEventListener('click', copyRef);
+    $('#copyRef2').addEventListener('click', copyRef);
+    $('#howBtn').addEventListener('click', ()=>alert('1) Bonus oling, 2) Vazifalarni bajaring, 3) 10 000+ bo\'lsa yechish so\'rovini yuboring, 4) Referal orqali bonus oling.'));
+
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Init
+    render();
+  </script>
+</body>
+</html>
